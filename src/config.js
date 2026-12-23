@@ -236,6 +236,95 @@ export const PRESETS = {
   },
 };
 
+export const SCAM_PRESETS = {
+  fake_alt: {
+    label: "Fake Alt / Impersonator",
+    title: "⚠️ Warning: Fake Alt Account Impersonation",
+    color: 0xed4245,
+    getMessage: () =>
+      `[Security Warning — Fake Alt Account]\nI do **not** use alternate or backup Discord accounts to message people about deals, favors, or urgent requests. Anyone claiming to be **${CONTACT_NAME}** from another account is an impersonator.\n\nVerify everything by emailing **${CONTACT_EMAIL}**.`,
+  },
+  crypto_scam: {
+    label: "Crypto / Investment Scam",
+    title: "🚨 Crypto & Investment Scam Warning",
+    color: 0xe74c3c,
+    getMessage: () =>
+      `[Security Warning — Crypto / Investment Scam]\n**${CONTACT_NAME}** will **never** DM you about crypto investments, trading signals, wallet connections, NFTs, or guaranteed returns. Any account sending these messages is a scammer—block and report them immediately.`,
+  },
+  giveaway_scam: {
+    label: "Fake Giveaway / Nitro Scam",
+    title: "🎁 Fake Giveaway & Nitro Scam Warning",
+    color: 0xe67e22,
+    getMessage: () =>
+      `[Security Warning — Fake Giveaway]\nIf someone using my name or avatar says you won Nitro, cash, or a prize and asks you to click a link or pay a fee—**it is a scam**. Official announcements never happen through random DMs.`,
+  },
+  promo_scam: {
+    label: "Fake Paid Promo / Sponsorship",
+    title: "💼 Fake Sponsorship & Promo Warning",
+    color: 0xed4245,
+    getMessage: () =>
+      `[Security Warning — Fake Sponsorship]\nAll real sponsorship and promo discussions are handled **exclusively** through **${CONTACT_EMAIL}**. Do not send upfront payments, deposits, or account access to anyone claiming to represent ${CONTACT_NAME} on Discord.`,
+  },
+  phishing_2fa: {
+    label: "2FA / Login / Token Phishing",
+    title: "🔐 Account & 2FA Phishing Warning",
+    color: 0x992d22,
+    getMessage: () =>
+      `[Security Warning — Phishing Attempt]\n**${CONTACT_NAME}** will **never** ask for your password, 2FA backup codes, QR code scan, or Discord token. Never share login details or scan unknown QR codes.`,
+  },
+  fake_support: {
+    label: "Fake Support / Staff Impersonation",
+    title: "🛡️ Fake Support & Staff Warning",
+    color: 0xed4245,
+    getMessage: () =>
+      `[Security Warning — Fake Support]\nNeither **${CONTACT_NAME}** nor Discord staff will ever DM you asking to "verify" your account, appeal a fake report, or move to another platform. Block and report immediately.`,
+  },
+  giftcard_scam: {
+    label: "Gift Card / Emergency Money Scam",
+    title: "💳 Money & Gift Card Scam Warning",
+    color: 0xe74c3c,
+    getMessage: () =>
+      `[Security Warning — Financial Scam]\nI will **never** ask you to buy gift cards, send PayPal/CashApp/Zelle transfers, or lend money over Discord DMs. If an account asks for funds under my name, it is compromised or fake.`,
+  },
+  malware_link: {
+    label: "Malware / Suspicious File or Link",
+    title: "☣️ Malware & Suspicious Link Warning",
+    color: 0x992d22,
+    getMessage: () =>
+      `[Security Warning — Suspicious Link / File]\nDo **not** download `.concat(
+        "`"
+      ) + `.exe\`, \`.zip\`, or unknown scripts, and do **not** click unverified links sent by someone pretending to be **${CONTACT_NAME}**. Confirm all files and links via **${CONTACT_EMAIL}** first.`,
+  },
+  commission_scam: {
+    label: "Fake Commission / Freelance Scam",
+    title: "🎨 Fake Commission & Freelance Warning",
+    color: 0xe67e22,
+    getMessage: () =>
+      `[Security Warning — Commission Scam]\nAll legitimate freelance, design, or development inquiries go through **${CONTACT_EMAIL}**. Beware of fake payment screenshots, overpayment scams, or "test project" malware files.`,
+  },
+  hacked_claim: {
+    label: "Fake Hacked / Locked Account Claim",
+    title: "🔓 Fake 'I Got Hacked' Impersonation",
+    color: 0xed4245,
+    getMessage: () =>
+      `[Security Warning — Impersonation]\nIf a new account messages you claiming "${CONTACT_NAME} got hacked / locked out, add this account instead" without confirmation from **${CONTACT_EMAIL}**, do **not** trust it.`,
+  },
+  fake_collab: {
+    label: "Fake Collab / Game Test Scam",
+    title: "🎮 Fake Game Test & Collab Warning",
+    color: 0xe74c3c,
+    getMessage: () =>
+      `[Security Warning — Fake Playtest / Collab]\nBe careful of scammers impersonating **${CONTACT_NAME}** and asking you to download a "beta game", "playtest build", or "collab tool". Never run unverified executables.`,
+  },
+  report_verify: {
+    label: "Report & Verify Notice",
+    title: "📢 Report Impersonators & Verify by Email",
+    color: 0xfee75c,
+    getMessage: () =>
+      `[Security Notice]\nIf you spotted someone impersonating **${CONTACT_NAME}**, please:\n1. **Block & Report** the account to Discord.\n2. **Do not** engage or send any info.\n3. Forward screenshots or their user ID to **${CONTACT_EMAIL}**.`,
+  },
+};
+
 export function getConfig() {
   const token = process.env.DISCORD_TOKEN?.trim();
   const clientId = process.env.CLIENT_ID?.trim();

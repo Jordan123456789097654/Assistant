@@ -43,6 +43,7 @@ import {
   buildCustomPresetPayload,
   buildEmailActionRow,
   buildPanelPayload,
+  buildScamPresetPayload,
   sendClean,
 } from "./replies.js";
 import {
@@ -475,6 +476,25 @@ async function handleSlashCommand(interaction) {
         .setTimestamp();
 
       await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
+      return;
+    }
+
+    case "scam-preset": {
+      const presetKey = interaction.options.getString("type", true);
+      const impersonator = interaction.options.getString("impersonator")?.trim() || null;
+      const plain = interaction.options.getBoolean("plain") ?? settings.preferPlain;
+
+      await sendClean(
+        interaction,
+        buildScamPresetPayload({
+          presetKey,
+          impersonator,
+          plain,
+          theme: settings.theme,
+          responseEta: settings.responseEta,
+        })
+      );
+      recordReplySent();
       return;
     }
 

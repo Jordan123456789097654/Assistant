@@ -5,7 +5,7 @@ import {
   InteractionContextType,
   SlashCommandBuilder,
 } from "discord.js";
-import { EMAIL_TEMPLATES, LANGUAGES, PRESETS } from "./config.js";
+import { EMAIL_TEMPLATES, LANGUAGES, PRESETS, SCAM_PRESETS } from "./config.js";
 
 const ALL_CONTEXTS = [
   InteractionContextType.Guild,
@@ -19,6 +19,11 @@ const USER_AND_GUILD_INSTALL = [
 ];
 
 const PRESET_CHOICES = Object.entries(PRESETS).map(([value, preset]) => ({
+  name: preset.label,
+  value,
+}));
+
+const SCAM_PRESET_CHOICES = Object.entries(SCAM_PRESETS).map(([value, preset]) => ({
   name: preset.label,
   value,
 }));
@@ -217,6 +222,32 @@ export const commands = [
           .setDescription("Optional fake username/ID to warn about")
           .setRequired(false)
           .setMaxLength(100)
+      )
+  ),
+
+  withUserInstall(
+    new SlashCommandBuilder()
+      .setName("scam-preset")
+      .setDescription("Send a specific scam or impersonation warning preset")
+      .addStringOption((opt) =>
+        opt
+          .setName("type")
+          .setDescription("Choose the scam/impersonation warning type")
+          .setRequired(true)
+          .addChoices(...SCAM_PRESET_CHOICES)
+      )
+      .addStringOption((opt) =>
+        opt
+          .setName("impersonator")
+          .setDescription("Optional fake username/ID to call out")
+          .setRequired(false)
+          .setMaxLength(100)
+      )
+      .addBooleanOption((opt) =>
+        opt
+          .setName("plain")
+          .setDescription("Send as plain text instead of an embed card")
+          .setRequired(false)
       )
   ),
 

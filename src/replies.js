@@ -12,6 +12,7 @@ import {
   LANGUAGES,
   MAILTO_LINK,
   PRESETS,
+  SCAM_PRESETS,
   getConfig,
 } from "./config.js";
 
@@ -113,6 +114,38 @@ export function buildAutoReplyPayload({
     .setTimestamp();
 
   applyTheme(embed, theme, preset.color, `${APP_NAME} • Replies here are not monitored`);
+
+  return { embeds: [embed], components: [buildEmailActionRow()] };
+}
+
+export function buildScamPresetPayload({
+  presetKey,
+  impersonator = null,
+  plain = false,
+  theme = null,
+  responseEta = null,
+}) {
+  const preset = SCAM_PRESETS[presetKey] || SCAM_PRESETS.fake_alt;
+  const baseText = preset.getMessage();
+  const fullText = impersonator
+    ? `**Reported Impersonator:** \`${impersonator}\`\n\n${baseText}`
+    : baseText;
+  const eta = getEffectiveEta(responseEta);
+
+  if (plain) {
+    return { content: `${fullText}\n\nVerify via Email: ${MAILTO_LINK}` };
+  }
+
+  const embed = new EmbedBuilder()
+    .setTitle(preset.title)
+    .setDescription(fullText)
+    .addFields(
+      { name: "Official Email", value: `[${CONTACT_EMAIL}](${MAILTO_LINK})`, inline: true },
+      { name: "Expected Reply", value: eta, inline: true }
+    )
+    .setTimestamp();
+
+  applyTheme(embed, theme, preset.color, `${APP_NAME} • Official Security Warning`);
 
   return { embeds: [embed], components: [buildEmailActionRow()] };
 }
