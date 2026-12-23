@@ -13,11 +13,12 @@ import {
   MAILTO_LINK,
   PRESETS,
 } from "../config.js";
-import { askGroq, draftReplyWithGroq } from "../groq.js";
+import { askGroq, askGroqDetailed, draftReplyWithGroq } from "../groq.js";
 import { buildPanelPayload, sendClean } from "../replies.js";
 import { getEffectivePreset, loadSettings, saveSettings } from "../storage.js";
 
 export const SET_THEME_MODAL_ID = "set-theme-modal";
+export const AI_DETAILED_MODAL_PREFIX = "ai-detailed-modal:";
 
 const CITY_TIMEZONES = {
   nyc: "America/New_York",
@@ -293,21 +294,67 @@ export async function handlePanel(interaction) {
 
 export async function handleAiAsk(interaction) {
   const prompt = interaction.options.getString("prompt", true);
-  const isPublic = interaction.options.getBoolean("public") ?? false;
 
-  await interaction.deferReply({
-    flags: isPublic ? undefined : MessageFlags.Ephemeral,
-  });
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
   const answer = await askGroq(prompt);
   const embed = new EmbedBuilder()
     .setColor(0xf55036)
     .setTitle(`${APP_NAME} • Groq AI`)
     .setDescription(answer.slice(0, 4000))
-    .setFooter({ text: "Powered by Groq AI" })
+    .setFooter({ text: "Private • Powered by Groq AI" })
     .setTimestamp();
 
   await interaction.editReply({ embeds: [embed] });
+}
+
+export async function handleAiDetailedModal(interaction) {
+  const style = interaction.options.getString("style") || "comprehensive";
+  const modal = new ModalBuilder()
+    .setCustomId(`${AI_DETAILED_MODAL_PREFIX}${style}`)
+    .setTitle("Detailed Groq AI Prompt");
+
+  const promptInput = new TextInputBuilder()
+    .setCustomId("ai-detailed-prompt")
+    .setLabel("Your Detailed Prompt")
+    .setStyle(TextInputStyle.Paragraph)
+    .setPlaceholder("Write or paste your full, detailed prompt here...")
+    .setMaxLength(4000)
+    .setRequired(true);
+
+  modal.addComponents(new ActionRowBuilder().addComponents(promptInput));
+  await interaction.showModal(modal);
+}
+
+export async function handleAiDetailedSubmit(interaction) {
+  const style = interaction.customId.slice(AI_DETAILED_MODAL_PREFIX.length) || "comprehensive";
+  const prompt = interaction.fields.getTextInputValue("ai-detailed-prompt").trim();
+
+  await interaction.deferReply({ flags: MessageFlags.Ephemeral });
+
+  const answer = await askGroqDetailed(prompt, style);
+  const firstChunk = answer.slice(0, 4000);
+  const embed = new EmbedBuilder()
+    .setColor(0xf55036)
+    .setTitle(`${APP_NAME} • Detailed Groq AI (${style})`)
+    .setDescription(firstChunk)
+    .setFooter({ text: "Private • Powered by Groq AI" })
+    .setTimestamp();
+
+  await interaction.editReply({ embeds: [embed] });
+
+  if (answer.length > 4000) {
+    const rest = answer.slice(4000, 7900);
+    await interaction.followUp({
+      embeds: [
+        new EmbedBuilder()
+          .setColor(0xf55036)
+          .setDescription(rest)
+          .setFooter({ text: "Private • Continued" }),
+      ],
+      flags: MessageFlags.Ephemeral,
+    });
+  }
 }
 
 export async function handleAiDraft(interaction, incomingOverride = null) {

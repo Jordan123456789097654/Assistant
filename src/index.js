@@ -19,8 +19,11 @@ import {
   getConfig,
 } from "./config.js";
 import {
+  AI_DETAILED_MODAL_PREFIX,
   SET_THEME_MODAL_ID,
   handleAiAsk,
+  handleAiDetailedModal,
+  handleAiDetailedSubmit,
   handleAiDraft,
   handleAvatar,
   handleAwayMode,
@@ -564,6 +567,10 @@ async function handleSlashCommand(interaction) {
       await handleAiAsk(interaction);
       return;
 
+    case "ai-detailed":
+      await handleAiDetailedModal(interaction);
+      return;
+
     case "ai-draft":
       await handleAiDraft(interaction);
       return;
@@ -640,7 +647,7 @@ async function handleSlashCommand(interaction) {
           },
           {
             name: "Groq AI & Inspector",
-            value: "`/ai-ask` • `/ai-draft` • `/userinfo` • `/avatar` • `/time`",
+            value: "`/ai-ask` • `/ai-detailed` • `/ai-draft` • `/userinfo` • `/avatar` • `/time`",
           },
           {
             name: "Presets, Snippets, Notes & To-Dos",
@@ -792,6 +799,11 @@ async function handleModalSubmit(interaction) {
     const snippets = { ...(settings.snippets || {}), [name]: content };
     saveSettings({ snippets });
     await interaction.reply({ content: `Saved snippet \`${name}\`! Send it anytime with \`/snippet send name:${name}\`.`, flags: MessageFlags.Ephemeral });
+    return;
+  }
+
+  if (interaction.customId.startsWith(AI_DETAILED_MODAL_PREFIX)) {
+    await handleAiDetailedSubmit(interaction);
     return;
   }
 

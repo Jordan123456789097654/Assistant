@@ -460,36 +460,48 @@ export const commands = [
       )
   ),
 
-  // Groq AI Commands
+  // Groq AI Commands (strictly private / ephemeral)
   withUserInstall(
     new SlashCommandBuilder()
       .setName("ai-ask")
-      .setDescription("Ask Groq AI anything privately (or publicly)")
+      .setDescription("Ask Groq AI anything privately (never shows in chat)")
       .addStringOption((opt) =>
         opt
           .setName("prompt")
           .setDescription("Your question or request for Groq AI")
           .setRequired(true)
-          .setMaxLength(1500)
+          .setMaxLength(4000)
       )
-      .addBooleanOption((opt) =>
+  ),
+
+  withUserInstall(
+    new SlashCommandBuilder()
+      .setName("ai-detailed")
+      .setDescription("Open a large prompt box for a long, detailed private Groq AI response")
+      .addStringOption((opt) =>
         opt
-          .setName("public")
-          .setDescription("Show the AI response in this chat (default: private)")
+          .setName("style")
+          .setDescription("Response style")
           .setRequired(false)
+          .addChoices(
+            { name: "Comprehensive Breakdown", value: "comprehensive" },
+            { name: "Step-by-Step Guide", value: "step-by-step" },
+            { name: "Detailed Email Draft", value: "email-draft" },
+            { name: "Pros & Cons Analysis", value: "pros-cons" }
+          )
       )
   ),
 
   withUserInstall(
     new SlashCommandBuilder()
       .setName("ai-draft")
-      .setDescription("Have Groq AI draft a reply to an incoming DM")
+      .setDescription("Have Groq AI privately draft a reply to an incoming DM")
       .addStringOption((opt) =>
         opt
           .setName("message")
           .setDescription("The message someone sent you")
           .setRequired(true)
-          .setMaxLength(1500)
+          .setMaxLength(4000)
       )
       .addStringOption((opt) =>
         opt

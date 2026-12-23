@@ -41,6 +41,26 @@ export async function askGroq(prompt) {
   ]);
 }
 
+export async function askGroqDetailed(prompt, style = "comprehensive") {
+  const styleInstructions = {
+    comprehensive: "Provide a thorough, well-structured, comprehensive breakdown with clear headings, bullet points, and actionable details.",
+    "step-by-step": "Provide a detailed step-by-step guide with numbered phases, prerequisites, and practical tips.",
+    "email-draft": `Draft a polished, detailed, ready-to-send email on behalf of ${CONTACT_NAME} (${CONTACT_EMAIL}) with a subject line, greeting, structured body, and sign-off.`,
+    "pros-cons": "Provide an in-depth pros and cons analysis, edge cases, risks, and a clear recommendation.",
+  };
+
+  return callGroq(
+    [
+      {
+        role: "system",
+        content: `You are ${APP_NAME}, a private AI assistant for ${CONTACT_NAME} (${CONTACT_EMAIL}). ${styleInstructions[style] || styleInstructions.comprehensive} Format cleanly using Discord markdown.`,
+      },
+      { role: "user", content: prompt },
+    ],
+    { temperature: 0.5, maxTokens: 2048 }
+  );
+}
+
 export async function draftReplyWithGroq(incomingMessage, tone = "professional") {
   return callGroq([
     {
