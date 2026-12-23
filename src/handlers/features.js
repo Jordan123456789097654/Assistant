@@ -14,7 +14,7 @@ import {
   PRESETS,
 } from "../config.js";
 import { askGroq, draftReplyWithGroq } from "../groq.js";
-import { buildPanelPayload } from "../replies.js";
+import { buildPanelPayload, sendClean } from "../replies.js";
 import { getEffectivePreset, loadSettings, saveSettings } from "../storage.js";
 
 export const SET_THEME_MODAL_ID = "set-theme-modal";
@@ -239,7 +239,7 @@ export async function handleEmailTemplate(interaction) {
     .addFields({ name: "Subject", value: `\`${tpl.subject}\`` })
     .setFooter({ text: APP_NAME });
 
-  await interaction.reply({ embeds: [embed] });
+  await sendClean(interaction, { embeds: [embed] });
 }
 
 export async function handleSetThemeModal(interaction) {

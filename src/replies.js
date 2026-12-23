@@ -3,6 +3,7 @@ import {
   ButtonBuilder,
   ButtonStyle,
   EmbedBuilder,
+  MessageFlags,
 } from "discord.js";
 import {
   APP_NAME,
@@ -14,6 +15,25 @@ import {
 } from "./config.js";
 
 export const EMAIL_BUTTON_ID = "email-info-btn";
+
+/**
+ * Sends a message without the "/command" header whenever Discord permits channel.send
+ * (e.g. in servers where the bot is installed), then deletes the ephemeral ack.
+ * Falls back to interaction.reply in 1-on-1 DMs where Discord requires it.
+ */
+export async function sendClean(interaction, payload) {
+  if (interaction.inGuild() && interaction.channel?.isTextBased?.()) {
+    try {
+      await interaction.channel.send(payload);
+      await interaction.reply({ content: "Sent!", flags: MessageFlags.Ephemeral });
+      await interaction.deleteReply().catch(() => {});
+      return;
+    } catch {
+      // Bot lacks Send Messages or is only User-Installed here -> fall back to interaction.reply
+    }
+  }
+  await interaction.reply(payload);
+}
 
 export const PANEL_BUTTONS = {
   PRESET_DEFAULT: "panel-preset-default",

@@ -40,6 +40,7 @@ import {
   buildCustomPresetPayload,
   buildEmailActionRow,
   buildPanelPayload,
+  sendClean,
 } from "./replies.js";
 import {
   getEffectivePreset,
@@ -185,7 +186,7 @@ async function handleSnippetCommand(interaction, settings) {
       });
       return;
     }
-    await interaction.reply({ content: snippets[name] });
+    await sendClean(interaction, { content: snippets[name] });
     return;
   }
 
@@ -267,7 +268,8 @@ async function handleSlashCommand(interaction) {
       const note = interaction.options.getString("note");
       const plain = interaction.options.getBoolean("plain") ?? settings.preferPlain;
 
-      await interaction.reply(
+      await sendClean(
+        interaction,
         buildAutoReplyPayload({
           presetKey,
           customDefault: settings.customReply,
@@ -282,11 +284,11 @@ async function handleSlashCommand(interaction) {
     }
 
     case "contact":
-      await interaction.reply(buildContactCardPayload(settings.theme));
+      await sendClean(interaction, buildContactCardPayload(settings.theme));
       return;
 
     case "email":
-      await interaction.reply({
+      await sendClean(interaction, {
         content: `Please send all inquiries to **${CONTACT_NAME}** via email:\n**${CONTACT_EMAIL}** (<${MAILTO_LINK}>)`,
         components: [buildEmailActionRow()],
       });
@@ -305,7 +307,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       recordReplySent();
       return;
     }
@@ -320,7 +322,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       return;
     }
 
@@ -338,7 +340,7 @@ async function handleSlashCommand(interaction) {
         .setDescription(lines.join("\n"))
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       recordReplySent();
       return;
     }
@@ -360,7 +362,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       return;
     }
 
@@ -375,7 +377,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       return;
     }
 
@@ -392,7 +394,7 @@ async function handleSlashCommand(interaction) {
         .setDescription(desc)
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       recordReplySent();
       return;
     }
@@ -406,7 +408,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       recordReplySent();
       return;
     }
@@ -420,7 +422,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       recordReplySent();
       return;
     }
@@ -434,7 +436,7 @@ async function handleSlashCommand(interaction) {
         )
         .setFooter({ text: APP_NAME });
 
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       return;
     }
 
@@ -443,7 +445,7 @@ async function handleSlashCommand(interaction) {
       const plain = interaction.options.getBoolean("plain") ?? settings.preferPlain;
 
       if (plain) {
-        await interaction.reply({ content: `[Automated Message]\n${message}\n\nEmail: ${MAILTO_LINK}` });
+        await sendClean(interaction, { content: `[Automated Message]\n${message}\n\nEmail: ${MAILTO_LINK}` });
       } else {
         const embed = new EmbedBuilder()
           .setColor(settings.theme?.color ?? 0x5865f2)
@@ -453,7 +455,7 @@ async function handleSlashCommand(interaction) {
           .setFooter({ text: settings.theme?.footer || APP_NAME })
           .setTimestamp();
 
-        await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+        await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       }
       recordReplySent();
       return;
@@ -484,7 +486,7 @@ async function handleSlashCommand(interaction) {
         await interaction.reply({ content: `Custom preset \`${key}\` not found. Use \`/presets\` to see saved presets.`, flags: MessageFlags.Ephemeral });
         return;
       }
-      await interaction.reply(buildCustomPresetPayload({ title: customPreset.title, message: customPreset.message, plain, theme: settings.theme }));
+      await sendClean(interaction, buildCustomPresetPayload({ title: customPreset.title, message: customPreset.message, plain, theme: settings.theme }));
       recordReplySent();
       return;
     }
@@ -682,7 +684,8 @@ async function handleContextMenu(interaction) {
 
   switch (interaction.commandName) {
     case "Send Auto-Reply":
-      await interaction.reply(
+      await sendClean(
+        interaction,
         buildAutoReplyPayload({
           presetKey: activePreset,
           customDefault: settings.customReply,
@@ -694,7 +697,7 @@ async function handleContextMenu(interaction) {
       return;
 
     case "Send Contact Card":
-      await interaction.reply(buildContactCardPayload(settings.theme));
+      await sendClean(interaction, buildContactCardPayload(settings.theme));
       return;
 
     case "Send Remind-Email": {
@@ -705,7 +708,7 @@ async function handleContextMenu(interaction) {
           `Just a quick reminder that Discord DMs are not monitored.\n\nPlease email **[${CONTACT_EMAIL}](${MAILTO_LINK})** so your message isn't missed!`
         )
         .setFooter({ text: APP_NAME });
-      await interaction.reply({ embeds: [embed], components: [buildEmailActionRow()] });
+      await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       recordReplySent();
       return;
     }
