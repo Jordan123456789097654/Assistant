@@ -129,6 +129,111 @@ export const PRESETS = {
     getMessage: () =>
       `[Automated Security Notice — Scam Alert]\nIf you received a DM claiming to be from **${CONTACT_NAME}** about giveaways, investments, crypto, sponsorships, or account verification—**it is a scam**.\n\n• Never share passwords, 2FA codes, tokens, or payment details.\n• All official communication is handled exclusively via **${CONTACT_EMAIL}**.\n• If you are ever unsure whether a message is legitimate, email **${CONTACT_EMAIL}** to verify before taking any action.`,
   },
+  halloween: {
+    label: "Halloween",
+    title: "🎃 Happy Halloween — DMs Closed",
+    color: 0xe67e22,
+    getMessage: () =>
+      `[Automated Message — Halloween]\nHappy Halloween! I'm offline for the evening and not checking Discord DMs. For any inquiries, please email **${CONTACT_EMAIL}**.`,
+  },
+  valentines: {
+    label: "Valentine's Day",
+    title: "❤️ Happy Valentine's Day — DMs Closed",
+    color: 0xeb459e,
+    getMessage: () =>
+      `[Automated Message — Valentine's Day]\nThanks for your message! I'm away for Valentine's Day and not monitoring DMs. Please send any inquiries to **${CONTACT_EMAIL}**.`,
+  },
+  easter: {
+    label: "Easter",
+    title: "🐣 Happy Easter — Out of Office",
+    color: 0x57f287,
+    getMessage: () =>
+      `[Automated Message — Easter]\nHappy Easter! I'm spending time offline for the holiday. For all inquiries, please email **${CONTACT_EMAIL}** and I'll respond as soon as possible.`,
+  },
+  july4: {
+    label: "4th of July",
+    title: "🎆 Happy 4th of July — DMs Closed",
+    color: 0x3498db,
+    getMessage: () =>
+      `[Automated Message — 4th of July]\nHappy Independence Day! I'm offline for the holiday and not checking DMs. Please reach out via **${CONTACT_EMAIL}**.`,
+  },
+  birthday: {
+    label: "Birthday (Offline)",
+    title: "🎂 Taking a Birthday Break",
+    color: 0xf1c40f,
+    getMessage: () =>
+      `[Automated Message]\nThank you for the message! I'm taking a break for my birthday and won't be checking Discord DMs. For anything important, please email **${CONTACT_EMAIL}**.`,
+  },
+  vacation: {
+    label: "On Vacation / Traveling",
+    title: "✈️ Traveling — Limited Access",
+    color: 0x1abc9c,
+    getMessage: () =>
+      `[Automated Message — Traveling]\nI'm currently traveling / on vacation with limited internet access and closed DMs. Please send all inquiries to **${CONTACT_EMAIL}** and I'll reply when I return.`,
+  },
+  sleeping: {
+    label: "Sleeping / Night Mode",
+    title: "🌙 Offline / Sleeping",
+    color: 0x2c3e50,
+    getMessage: () =>
+      `[Automated Message — Night Mode]\nI'm currently offline for the night. My Discord DMs are closed—please email **${CONTACT_EMAIL}** and your message will be reviewed as soon as possible.`,
+  },
+  studying: {
+    label: "Studying / Exams",
+    title: "📚 Focus Mode — Studying",
+    color: 0x9b59b6,
+    getMessage: () =>
+      `[Automated Message — Focus Mode]\nI'm currently focused on studying / coursework and not checking Discord DMs. Please send any inquiries to **${CONTACT_EMAIL}**.`,
+  },
+  gaming: {
+    label: "In-Game / AFK",
+    title: "🎮 Currently In-Game / AFK",
+    color: 0x7289da,
+    getMessage: () =>
+      `[Automated Message — AFK]\nI'm currently in-game / AFK and not reading DMs. If you have an inquiry for ${CONTACT_NAME}, please email **${CONTACT_EMAIL}**.`,
+  },
+  sick: {
+    label: "Sick / Resting",
+    title: "🤒 Resting — Offline",
+    color: 0x95a5a6,
+    getMessage: () =>
+      `[Automated Message]\nI'm currently unwell and taking time to rest, so I'm not checking Discord DMs. Please email **${CONTACT_EMAIL}** and I'll get back to you when I'm feeling better.`,
+  },
+  weekend: {
+    label: "Weekend Break",
+    title: "☀️ Weekend — Back Monday",
+    color: 0xf39c12,
+    getMessage: () =>
+      `[Automated Message — Weekend]\nThanks for reaching out! I'm offline for the weekend. Please email **${CONTACT_EMAIL}** and your message will be reviewed during the week.`,
+  },
+  support: {
+    label: "Support / Help Request",
+    title: "🛠️ Support Inquiries",
+    color: 0x3498db,
+    getMessage: () =>
+      `[Automated Message — Support]\nI don't provide support through Discord DMs. Please email **${CONTACT_EMAIL}** with a clear description of your issue, screenshots (if applicable), and any relevant details.`,
+  },
+  feedback: {
+    label: "Feedback / Suggestions",
+    title: "💡 Feedback & Suggestions",
+    color: 0x2ecc71,
+    getMessage: () =>
+      `[Automated Message — Feedback]\nThank you for wanting to share feedback! Since my DMs are closed, please send your suggestions or thoughts to **${CONTACT_EMAIL}**.`,
+  },
+  hiring: {
+    label: "Not Hiring / No Services",
+    title: "🚫 Not Looking for Services",
+    color: 0x99aab5,
+    getMessage: () =>
+      `[Automated Message]\nThank you for reaching out, but I am not currently hiring or looking for paid services/promotions. For any formal inquiries, please email **${CONTACT_EMAIL}**.`,
+  },
+  verify_email: {
+    label: "Email Verification Required",
+    title: "🔐 Email Verification Required",
+    color: 0xe74c3c,
+    getMessage: () =>
+      `[Automated Security Notice]\nFor security reasons, I do not verify identities or confirm requests over Discord DMs. Please send an email to **${CONTACT_EMAIL}** so we can verify via an official channel.`,
+  },
 };
 
 export function getConfig() {
