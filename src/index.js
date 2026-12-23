@@ -437,13 +437,42 @@ async function handleSlashCommand(interaction) {
     }
 
     case "scam-warn": {
+      const impersonator = interaction.options.getString("impersonator")?.trim();
+      const warningIntro = impersonator
+        ? `⚠️ **ACTIVE IMPERSONATION ALERT:** An account (\`${impersonator}\`) is impersonating **${CONTACT_NAME}**. Do **not** trust messages, offers, or links from this account.`
+        : `⚠️ **OFFICIAL SECURITY & IMPERSONATION NOTICE:** Please be cautious of fake accounts or alt profiles claiming to be **${CONTACT_NAME}** on Discord.`;
+
       const embed = new EmbedBuilder()
-        .setColor(0xfee75c)
-        .setTitle("Official Contact Notice")
+        .setColor(0xed4245)
+        .setTitle("Official Scam & Impersonation Warning")
         .setDescription(
-          `Please note that **${CONTACT_NAME}** does not conduct business or handle official inquiries through random Discord DMs.\n\nAlways verify communication by emailing **[${CONTACT_EMAIL}](${MAILTO_LINK})** directly.`
+          `${warningIntro}\n\n**${CONTACT_NAME}** does **not** conduct business, handle payments, run giveaways, or verify accounts through random Discord DMs.`
         )
-        .setFooter({ text: APP_NAME });
+        .addFields(
+          {
+            name: "1. Official Verification Channel",
+            value: `All legitimate business, sponsorships, support, and personal inquiries are handled **exclusively** via email at **[${CONTACT_EMAIL}](${MAILTO_LINK})**. If it didn't come from that email, treat it as unverified.`,
+          },
+          {
+            name: "2. Common Impersonation Red Flags",
+            value: [
+              "• Accounts with similar usernames, display names, or copied avatars",
+              "• Requests for money, crypto, gift cards, or paid promotions over DM",
+              "• Urgent pressure tactics, fake giveaways, or suspicious external links",
+              "• Asking for your Discord password, 2FA codes, or account tokens",
+            ].join("\n"),
+          },
+          {
+            name: "3. What To Do If Contacted",
+            value: [
+              "• **Do not** reply, send funds, or click any links",
+              "• **Block and report** the impersonator directly to Discord",
+              `• **Verify first** by emailing **[${CONTACT_EMAIL}](${MAILTO_LINK})**`,
+            ].join("\n"),
+          }
+        )
+        .setFooter({ text: `${APP_NAME} • Official Security Notice` })
+        .setTimestamp();
 
       await sendClean(interaction, { embeds: [embed], components: [buildEmailActionRow()] });
       return;

@@ -115,6 +115,20 @@ export const PRESETS = {
     getMessage: () =>
       `[Automated Message]\nHello! I only accept Discord DMs from people on my friends list. If you need to reach ${CONTACT_NAME}, please send an email to **${CONTACT_EMAIL}**.`,
   },
+  impersonation: {
+    label: "Impersonation Warning",
+    title: "⚠️ Official Impersonation Warning",
+    color: 0xed4245,
+    getMessage: () =>
+      `[Automated Security Notice — Impersonation Warning]\nPlease be aware that accounts claiming to be **${CONTACT_NAME}** and messaging you with deals, requests, or urgent offers are **impersonators**.\n\n• **${CONTACT_NAME}** does NOT conduct business, handle payments, or ask for personal/account info over Discord DMs.\n• **Official Contact Only:** Every legitimate inquiry or verification must go through **${CONTACT_EMAIL}**.\n• **Stay Safe:** Do not send money, crypto, gift cards, or click unverified links. Block and report any impersonator immediately.`,
+  },
+  scam_alert: {
+    label: "Scam / Phishing Alert",
+    title: "🚨 Scam & Phishing Alert",
+    color: 0xe74c3c,
+    getMessage: () =>
+      `[Automated Security Notice — Scam Alert]\nIf you received a DM claiming to be from **${CONTACT_NAME}** about giveaways, investments, crypto, sponsorships, or account verification—**it is a scam**.\n\n• Never share passwords, 2FA codes, tokens, or payment details.\n• All official communication is handled exclusively via **${CONTACT_EMAIL}**.\n• If you are ever unsure whether a message is legitimate, email **${CONTACT_EMAIL}** to verify before taking any action.`,
+  },
 };
 
 export function getConfig() {

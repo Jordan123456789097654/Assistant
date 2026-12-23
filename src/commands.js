@@ -210,7 +210,14 @@ export const commands = [
   withUserInstall(
     new SlashCommandBuilder()
       .setName("scam-warn")
-      .setDescription("Send an impersonation / scam warning disclaimer")
+      .setDescription("Send a detailed impersonation & scam warning notice")
+      .addStringOption((opt) =>
+        opt
+          .setName("impersonator")
+          .setDescription("Optional fake username/ID to warn about")
+          .setRequired(false)
+          .setMaxLength(100)
+      )
   ),
 
   withUserInstall(
