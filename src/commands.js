@@ -77,6 +77,13 @@ export const commands = [
     new SlashCommandBuilder()
       .setName("contact")
       .setDescription("Send Jordan Daniels' email contact card")
+      .addStringOption((option) =>
+        option
+          .setName("eta")
+          .setDescription("Optional override for when they can expect a reply (e.g. Within 24h)")
+          .setRequired(false)
+          .setMaxLength(100)
+      )
   ),
 
   withUserInstall(
@@ -503,6 +510,19 @@ export const commands = [
     new SlashCommandBuilder()
       .setName("panel")
       .setDescription("Open Jordan's Assistant private interactive control panel")
+  ),
+
+  withUserInstall(
+    new SlashCommandBuilder()
+      .setName("set-eta")
+      .setDescription("Set the default reply timeframe shown on email & auto-reply cards")
+      .addStringOption((option) =>
+        option
+          .setName("timeframe")
+          .setDescription("e.g. Within 24 hours, 2-3 business days, or 'reset' for .env default")
+          .setRequired(true)
+          .setMaxLength(100)
+      )
   ),
 
   withUserInstall(

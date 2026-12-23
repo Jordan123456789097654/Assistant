@@ -11,6 +11,7 @@ const DEFAULT_SETTINGS = {
   preferPlain: false,
   activePreset: "default",
   awayUntil: null,
+  responseEta: null,
   repliesSent: 0,
   lastUsedAt: null,
   theme: {

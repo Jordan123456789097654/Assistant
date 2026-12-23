@@ -12,7 +12,12 @@ import {
   LANGUAGES,
   MAILTO_LINK,
   PRESETS,
+  getConfig,
 } from "./config.js";
+
+function getEffectiveEta(responseEta) {
+  return responseEta || getConfig().defaultEta;
+}
 
 export const EMAIL_BUTTON_ID = "email-info-btn";
 
@@ -86,12 +91,14 @@ export function buildAutoReplyPayload({
   plain = false,
   lang = "en",
   theme = null,
+  responseEta = null,
 }) {
   const preset = PRESETS[presetKey] || PRESETS.default;
   const text = buildAutoReplyText({ presetKey, customDefault, note, lang });
+  const eta = getEffectiveEta(responseEta);
 
   if (plain) {
-    return { content: `${text}\n\nEmail: ${MAILTO_LINK}` };
+    return { content: `${text}\n\nEmail: ${MAILTO_LINK}\nExpected Reply: ${eta}` };
   }
 
   const langSuffix = lang && lang !== "en" && LANGUAGES[lang] ? ` (${LANGUAGES[lang].label})` : "";
@@ -100,7 +107,8 @@ export function buildAutoReplyPayload({
     .setDescription(text)
     .addFields(
       { name: "Contact", value: CONTACT_NAME, inline: true },
-      { name: "Email", value: `[${CONTACT_EMAIL}](${MAILTO_LINK})`, inline: true }
+      { name: "Email", value: `[${CONTACT_EMAIL}](${MAILTO_LINK})`, inline: true },
+      { name: "Expected Reply", value: eta, inline: true }
     )
     .setTimestamp();
 
@@ -109,9 +117,16 @@ export function buildAutoReplyPayload({
   return { embeds: [embed], components: [buildEmailActionRow()] };
 }
 
-export function buildCustomPresetPayload({ title, message, plain = false, theme = null }) {
+export function buildCustomPresetPayload({
+  title,
+  message,
+  plain = false,
+  theme = null,
+  responseEta = null,
+}) {
+  const eta = getEffectiveEta(responseEta);
   if (plain) {
-    return { content: `${message}\n\nEmail: ${MAILTO_LINK}` };
+    return { content: `${message}\n\nEmail: ${MAILTO_LINK}\nExpected Reply: ${eta}` };
   }
 
   const embed = new EmbedBuilder()
@@ -119,7 +134,8 @@ export function buildCustomPresetPayload({ title, message, plain = false, theme 
     .setDescription(message)
     .addFields(
       { name: "Contact", value: CONTACT_NAME, inline: true },
-      { name: "Email", value: `[${CONTACT_EMAIL}](${MAILTO_LINK})`, inline: true }
+      { name: "Email", value: `[${CONTACT_EMAIL}](${MAILTO_LINK})`, inline: true },
+      { name: "Expected Reply", value: eta, inline: true }
     )
     .setTimestamp();
 
@@ -128,7 +144,8 @@ export function buildCustomPresetPayload({ title, message, plain = false, theme 
   return { embeds: [embed], components: [buildEmailActionRow()] };
 }
 
-export function buildContactCardPayload(theme = null) {
+export function buildContactCardPayload(theme = null, responseEta = null) {
+  const eta = getEffectiveEta(responseEta);
   const embed = new EmbedBuilder()
     .setTitle(`Contact ${CONTACT_NAME}`)
     .setDescription(
@@ -136,7 +153,8 @@ export function buildContactCardPayload(theme = null) {
     )
     .addFields(
       { name: "Email", value: `[${CONTACT_EMAIL}](${MAILTO_LINK})`, inline: true },
-      { name: "Mailto", value: `\`${MAILTO_LINK}\``, inline: true }
+      { name: "Mailto", value: `\`${MAILTO_LINK}\``, inline: true },
+      { name: "Expected Reply", value: eta, inline: true }
     )
     .setTimestamp();
 
@@ -158,6 +176,7 @@ export function buildPanelPayload(settings, activePreset) {
     .addFields(
       { name: "Active Default Preset", value: presetLabel, inline: true },
       { name: "Reply Format", value: settings.preferPlain ? "Plain Text" : "Embed Card", inline: true },
+      { name: "Expected Reply", value: getEffectiveEta(settings.responseEta), inline: true },
       { name: "Away Timer", value: awayText, inline: true },
       { name: "Replies Sent", value: String(settings.repliesSent || 0), inline: true },
       { name: "Open To-Dos", value: String((settings.todos || []).filter((t) => !t.done).length), inline: true },

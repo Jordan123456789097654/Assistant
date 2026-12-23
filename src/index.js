@@ -277,15 +277,21 @@ async function handleSlashCommand(interaction) {
           plain,
           lang,
           theme: settings.theme,
+          responseEta: settings.responseEta,
         })
       );
       recordReplySent();
       return;
     }
 
-    case "contact":
-      await sendClean(interaction, buildContactCardPayload(settings.theme));
+    case "contact": {
+      const etaOverride = interaction.options.getString("eta");
+      await sendClean(
+        interaction,
+        buildContactCardPayload(settings.theme, etaOverride ?? settings.responseEta)
+      );
       return;
+    }
 
     case "email":
       await sendClean(interaction, {
@@ -486,7 +492,7 @@ async function handleSlashCommand(interaction) {
         await interaction.reply({ content: `Custom preset \`${key}\` not found. Use \`/presets\` to see saved presets.`, flags: MessageFlags.Ephemeral });
         return;
       }
-      await sendClean(interaction, buildCustomPresetPayload({ title: customPreset.title, message: customPreset.message, plain, theme: settings.theme }));
+      await sendClean(interaction, buildCustomPresetPayload({ title: customPreset.title, message: customPreset.message, plain, theme: settings.theme, responseEta: settings.responseEta }));
       recordReplySent();
       return;
     }
@@ -508,7 +514,7 @@ async function handleSlashCommand(interaction) {
       const presetKey = interaction.options.getString("preset") ?? activePreset;
       const plain = interaction.options.getBoolean("plain") ?? settings.preferPlain;
       await interaction.reply({
-        ...buildAutoReplyPayload({ presetKey, customDefault: settings.customReply, plain, theme: settings.theme }),
+        ...buildAutoReplyPayload({ presetKey, customDefault: settings.customReply, plain, theme: settings.theme, responseEta: settings.responseEta }),
         flags: MessageFlags.Ephemeral,
       });
       return;
@@ -565,6 +571,19 @@ async function handleSlashCommand(interaction) {
     case "panel":
       await handlePanel(interaction);
       return;
+
+    case "set-eta": {
+      const timeframe = interaction.options.getString("timeframe", true).trim();
+      const reset = timeframe.toLowerCase() === "reset";
+      saveSettings({ responseEta: reset ? null : timeframe });
+      await interaction.reply({
+        content: reset
+          ? "Reset expected reply timeframe back to the `.env` default (`EMAIL_ETA`)."
+          : `Updated expected reply timeframe on all email & auto-reply cards to: **${timeframe}**`,
+        flags: MessageFlags.Ephemeral,
+      });
+      return;
+    }
 
     case "set-theme":
       await handleSetThemeModal(interaction);
@@ -691,13 +710,14 @@ async function handleContextMenu(interaction) {
           customDefault: settings.customReply,
           plain: settings.preferPlain,
           theme: settings.theme,
+          responseEta: settings.responseEta,
         })
       );
       recordReplySent();
       return;
 
     case "Send Contact Card":
-      await sendClean(interaction, buildContactCardPayload(settings.theme));
+      await sendClean(interaction, buildContactCardPayload(settings.theme, settings.responseEta));
       return;
 
     case "Send Remind-Email": {

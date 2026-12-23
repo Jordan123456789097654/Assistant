@@ -123,6 +123,7 @@ export function getConfig() {
   const ownerId = process.env.OWNER_ID?.trim() || null;
   const groqApiKey = process.env.GROQ_API_KEY?.trim() || null;
   const groqModel = process.env.GROQ_MODEL?.trim() || "llama-3.3-70b-versatile";
+  const defaultEta = process.env.EMAIL_ETA?.trim() || "Within 24–48 hours";
 
   if (!token) {
     throw new Error("Missing DISCORD_TOKEN in .env");
@@ -131,5 +132,5 @@ export function getConfig() {
     throw new Error("Missing CLIENT_ID in .env");
   }
 
-  return { token, clientId, ownerId, groqApiKey, groqModel };
+  return { token, clientId, ownerId, groqApiKey, groqModel, defaultEta };
 }
